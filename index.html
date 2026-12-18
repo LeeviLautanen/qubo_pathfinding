@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Quantum SE Toolkit</title>
+        <link rel="stylesheet" href="/static/style.css" />
+    </head>
+    <body>
+        <main>
+            <header>
+                <div>
+                    <h1>Quantum SE Toolkit</h1>
+                    <p>Quantum-Enhanced Tools for Software Engineering</p>
+                </div>
+                <a href="/docs">API docs</a>
+            </header>
+            <fieldset id="controls">
+                <nav>
+                    <button id="tests">Test selection</button>
+                    <button id="paths">Pathfinding</button>
+                </nav>
+                <article>
+                    <section>
+                        <div id="selection">
+                            <h2>Choose three regression tests</h2>
+                            <small>GROVER SEARCH &middot; QISKIT AER</small>
+                            <label for="changes">Changed components</label>
+                            <textarea rows="2" id="changes"></textarea>
+                            <label for="cases">Tests (3-8) &middot; one per line</label>
+                            <textarea rows="9" id="cases" spellcheck="false"></textarea>
+                            <label for="shots">Shots per round</label>
+                            <input id="shots" type="number" min="1" max="4096" />
+                        </div>
+                        <div id="maze" hidden>
+                            <h2>Find a route from S to G</h2>
+                            <small>QUBO &middot; SIMULATED ANNEALING</small>
+                            <p>Choose a tool, then click a cell. Dark cells are walls.</p>
+                            <nav id="tools">
+                                <button>Wall / clear</button>
+                                <button>Start</button>
+                                <button>Goal</button>
+                            </nav>
+                            <div id="grid"></div>
+                            <label for="reads">Annealing reads</label>
+                            <input type="number" id="reads" min="1" max="1000" />
+                        </div>
+                        <footer>
+                            <button id="reset">Reset example</button>
+                            <button id="run">Run simulation &rarr;</button>
+                        </footer>
+                    </section>
+                    <section aria-live="polite">
+                        <small id="endpoint"></small>
+                        <h2>Simulation result</h2>
+                        <div id="answer"></div>
+                        <p id="stats"></p>
+                        <details hidden id="details">
+                            <summary>Full JSON response</summary>
+                            <pre id="raw"></pre>
+                        </details>
+                    </section>
+                </article>
+            </fieldset>
+        </main>
+        <script src="/static/app.js"></script>
+    </body>
+</html>

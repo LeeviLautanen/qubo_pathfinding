@@ -76,3 +76,29 @@ baseline, baseline_details = solve_greedy(EXAMPLE_TESTS, EXAMPLE_CHANGES)
 ```
 
 Both functions accept a mapping of three to eight test IDs to lists of component names and an iterable of changed component names. They return a list of selected test IDs and a details dictionary with `valid`, `covered_components`, and `uncovered_components`. `valid` indicates that the budget of three distinct tests was filled. The Grover details also include `shots_per_round` and `rounds`, which report the number of iterations, the marked-state count, the marked-shot rate, and the coverage gain. If a round measures no marked state, `solve` returns the partial selection with `valid=False`.
+
+## Quantum SE Toolkit
+
+The toolkit combines Grover test selection and QUBO pathfinding in one web interface. The FastAPI service validates the inputs and calls the selected module's `solve` function directly.
+
+### Run the demo
+
+On Windows, double-click `start.cmd` to set up the virtual environment, install the dependencies and open [the toolkit](http://127.0.0.1:8000/). If you already have the virtual environment active and `requirements.txt` installed, run the following command from the repository root.
+
+```sh
+python service.py
+```
+
+Choose **Test selection** or **Pathfinding**, edit the example inputs if needed and click **Run simulation**. Expand **Full JSON response** to see the result, solver details and runtime in milliseconds. Press Ctrl+C in the terminal to stop the server.
+
+### API
+
+Use [Swagger UI](http://127.0.0.1:8000/docs) to try `POST /api/test-selection` and `POST /api/pathfinding` with example inputs. The browser stops waiting after 70 seconds, but the solver continues running on the server.
+
+### Run the integration tests
+
+With the virtual environment active, run the following command from the repository root to check the interface files, both simulators and invalid inputs.
+
+```sh
+python -m unittest discover -s tests -p test_service.py -v
+```
